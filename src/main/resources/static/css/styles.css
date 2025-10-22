@@ -1,0 +1,70 @@
+
+:root{
+  --bg:#050505;
+  --panel:#0f0f0f;
+  --muted:#9a9a9a;
+  --accent:#ffffff;
+  --glass: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg), #0a0a0a 60%);
+  color:var(--accent);
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+.topbar{
+  height:64px; display:flex; align-items:center; gap:16px; padding:0 20px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.brand{ font-weight:800; font-size:20px; letter-spacing:4px; color:var(--accent) }
+.search{margin-left:12px; flex:1; display:flex; align-items:center; gap:6px; max-width:640px}
+.search input{ width:100%; background:var(--glass); border:1px solid rgba(255,255,255,0.06); padding:10px 12px; color:var(--accent); border-radius:8px; }
+.search button{ background:transparent; border:none; color:var(--muted); cursor:pointer; }
+
+.container{ display:flex; gap:20px; padding:22px; flex:1; }
+.sidebar{ width:320px; background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01)); border-radius:12px; padding:16px; border:1px solid rgba(255,255,255,0.04); display:flex; flex-direction:column; justify-content:space-between; min-height:420px; }
+.sidebar nav{ display:flex; flex-direction:column; gap:8px; }
+.nav-btn{ background:transparent; color:var(--muted); border:none; text-align:left; padding:10px; border-radius:8px; cursor:pointer; font-size:14px; }
+.nav-btn.active, .nav-btn:hover{ background:var(--glass-strong); color:var(--accent); }
+
+.content{ flex:1; display:flex; flex-direction:column; }
+.tabs{ margin:12px 0; display:flex; gap:8px; }
+.tab{ background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px 12px; border-radius:8px; color:var(--muted); cursor:pointer; }
+.tab.active{ background:var(--glass-strong); color:var(--accent); border-color:rgba(255,255,255,0.06) }
+
+.cards-grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:18px; margin-top:8px; }
+.card{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.03); transition: transform .22s ease, box-shadow .22s ease; display:flex; gap:12px; align-items:center; }
+.card:hover{ transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.6); }
+.poster{ width:84px; height:84px; border-radius:8px; background:linear-gradient(180deg,#222,#111); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; color:var(--muted); flex-shrink:0; overflow:hidden; }
+.card .info{ flex:1 }
+.card .title{ font-weight:700; font-size:15px; color:var(--accent) }
+.card .meta{ font-size:13px; color:var(--muted); margin-top:6px }
+
+.playerbar{ height:84px; display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-top:1px solid rgba(255,255,255,0.04); background:linear-gradient(0deg, rgba(255,255,255,0.01), transparent); position:relative; }
+.player-left{ display:flex; align-items:center; gap:12px }
+.player-left .poster{ width:64px; height:64px; border-radius:8px; }
+.player-center{ flex:1; display:flex; flex-direction:column; align-items:center; gap:8px }
+.player-right{ display:flex; gap:12px; align-items:center }
+
+.side-list{ margin-top:18px; color:var(--muted); font-size:14px; }
+.side-list h3{ margin:0 0 8px 0; color:var(--accent) }
+
+.mini-player{ margin-top:18px; background:transparent; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); display:flex; gap:8px; align-items:center }
+.mini-info{ flex:1; font-size:13px }
+.mini-actions{ display:flex; gap:6px; align-items:center }
+
+button{ font-size:14px; color:var(--accent); background:transparent; border:none; cursor:pointer; }
+
+@media (max-width:900px){
+  .container{ flex-direction:column }
+  .sidebar{ width:100%; order:2 }
+  .playerbar{ position:fixed; bottom:0; left:0; right:0 }
+  .content{ padding-bottom:92px }
+}

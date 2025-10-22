@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panzad - Bienvenido</title>
+    
+    <!-- CSS con Thymeleaf -->
+    <link rel="stylesheet" th:href="@{/css/landing.css}" />
+</head>
+<body>
+    <div class="landing-container">
+        <div class="overlay">
+            <h1 class="logo">Panzad</h1>
+            <p class="tagline">Tu universo de música y películas en un solo lugar.</p>
+            <!-- Enlace al index vía controlador -->
+            <a th:href="@{/index}" class="btn">Entrar a la App</a>
+        </div>
+    </div>
+
+    <!-- Si tienes JS para landing -->
+    <script th:src="@{/js/landing.js}"></script>
+</body>
+</html>
